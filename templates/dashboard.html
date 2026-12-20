@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - PyLearn AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="student-dashboard">
+
+<header class="dashboard-nav">
+<div class="container dashboard-nav-inner">
+<a href="{{ url_for('home') }}" class="logo">
+<div class="logo-icon">&lt;/&gt;</div>
+<div class="logo-text"><strong>PyLearn</strong><span>AI</span></div>
+</a>
+
+<div class="dashboard-user">
+<div class="user-avatar">{{ fullname[0] | upper }}</div>
+<div class="user-info">
+<strong>{{ fullname }}</strong>
+<span>@{{ username }}</span>
+</div>
+<a href="{{ url_for('logout') }}" class="logout-button">Đăng xuất</a>
+</div>
+</div>
+</header>
+
+<main class="student-main">
+<div class="container">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<div class="flash-message {{ category }}">{{ message }}</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<section class="welcome-section">
+<div>
+<div class="dashboard-small-title">👋 PYLEARN AI</div>
+<h1>Chào mừng trở lại, <span>{{ fullname }}</span></h1>
+<p>Tiếp tục hành trình chinh phục Python của bạn.</p>
+</div>
+
+<a href="{{ url_for('lesson_page', lesson_id=next_lesson_id) }}"
+class="continue-button">▶ Tiếp tục học</a>
+</section>
+
+<section class="student-stats">
+
+<div class="student-stat-card">
+<span class="stat-icon">🔥</span>
+<div><strong>{{ streak }}</strong><span>Chuỗi ngày học</span></div>
+</div>
+
+<div class="student-stat-card">
+<span class="stat-icon">🏆</span>
+<div><strong>{{ xp }}</strong><span>XP đạt được</span></div>
+</div>
+
+<div class="student-stat-card">
+<span class="stat-icon">🎯</span>
+<div><strong>{{ accuracy }}%</strong><span>Độ chính xác Quiz</span></div>
+</div>
+
+<div class="student-stat-card">
+<span class="stat-icon">📚</span>
+<div><strong>{{ completed_count }}/{{ total_lessons }}</strong><span>Bài hoàn thành</span></div>
+</div>
+
+</section>
+
+<section class="learning-layout">
+
+<div class="continue-learning-card">
+
+<div class="card-top">
+<div>
+<span>TIẾP TỤC HỌC</span>
+<h2>{{ next_lesson.title }}</h2>
+</div>
+<div class="python-big-icon">{{ next_lesson.icon }}</div>
+</div>
+
+<div class="current-lesson">
+<span>BÀI {{ "%02d"|format(next_lesson_id) }}</span>
+<h3>{{ next_lesson.title }}</h3>
+<p>{{ next_lesson.short }}</p>
+</div>
+
+<div class="learning-progress-title">
+<span>Tiến độ khóa học</span>
+<strong>{{ progress_percent }}%</strong>
+</div>
+
+<div class="student-progress-bar">
+<span style="width: {{ progress_percent }}%"></span>
+</div>
+
+<a href="{{ url_for('lesson_page', lesson_id=next_lesson_id) }}"
+class="start-course-button">
+<span>Tiếp tục bài học</span><span>→</span>
+</a>
+
+</div>
+
+<div class="ai-recommend-card">
+
+<div class="ai-recommend-header">
+<div class="ai-recommend-icon">✨</div>
+<div>
+<span>PYLEARN AI</span>
+<h3>Gợi ý dành cho bạn</h3>
+</div>
+</div>
+
+<p>{{ recommendation }}</p>
+
+<a href="{{ url_for('ai_assistant') }}"
+class="ai-dashboard-button">
+🤖 Hỏi AI về Python
+</a>
+
+</div>
+
+</section>
+
+<section class="full-roadmap">
+
+<div class="full-roadmap-head">
+<div>
+<span class="dashboard-small-title">LỘ TRÌNH CỦA BẠN</span>
+<h2>6 bài Python cơ bản</h2>
+</div>
+<span>{{ progress_percent }}% hoàn thành</span>
+</div>
+
+<div class="full-roadmap-grid">
+
+{% for item in lesson_cards %}
+
+<article class="
+full-roadmap-card
+{% if item.completed %} completed {% endif %}
+{% if not item.unlocked %} locked {% endif %}
+">
+
+<div class="full-roadmap-top">
+<div class="full-roadmap-icon">{{ item.icon }}</div>
+<span>{{ "%02d"|format(item.id) }}</span>
+</div>
+
+<h3>{{ item.title }}</h3>
+<p>{{ item.short }}</p>
+
+<div class="full-roadmap-status">
+
+{% if item.completed %}
+<span class="done">✓ Đã học</span>
+{% elif item.unlocked %}
+<span class="open">● Đã mở</span>
+{% else %}
+<span>🔒 Chưa mở</span>
+{% endif %}
+
+{% if item.quiz_done %}
+<span class="score">Quiz {{ item.quiz_score }}/5</span>
+{% endif %}
+
+</div>
+
+{% if item.unlocked %}
+
+<a href="{{ url_for('lesson_page', lesson_id=item.id) }}"
+class="full-roadmap-btn">
+{% if item.completed %}Xem lại{% else %}Bắt đầu học{% endif %} →
+</a>
+
+{% else %}
+
+<div class="full-roadmap-btn disabled">Hoàn thành bài trước</div>
+
+{% endif %}
+
+</article>
+
+{% endfor %}
+
+</div>
+</section>
+
+</div>
+</main>
+
+
+
+
+
+
+
+<!-- PYLEARN ADMIN LINK START -->
+{% if session.get('role') == 'admin' %}
+<a href="{{ url_for('admin_dashboard') }}" class="admin-float-link">⚙ Admin</a>
+{% endif %}
+<!-- PYLEARN ADMIN LINK END -->
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>PyLearn AI - Học Python thông minh</title>
+
+    <meta
+        name="description"
+        content="Nền tảng học lập trình Python tích hợp AI hỗ trợ sinh viên học tập thông minh hơn."
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     BACKGROUND
+========================================= -->
+
+<div class="background-effects">
+
+    <div class="blur blur-1"></div>
+
+    <div class="blur blur-2"></div>
+
+    <div class="grid-background"></div>
+
+</div>
+
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header class="header">
+
+    <div class="container navbar">
+
+
+        <!-- LOGO -->
+
+        <a href="#home" class="logo">
+
+            <div class="logo-icon">
+                <span>&lt;/&gt;</span>
+            </div>
+
+            <div class="logo-text">
+
+                <strong>PyLearn</strong>
+
+                <span>AI</span>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- MENU -->
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home">
+                Trang chủ
+            </a>
+
+            <a href="#features">
+                Tính năng
+            </a>
+
+            <a href="#courses">
+                Lộ trình
+            </a>
+
+            <a href="#ai">
+                AI hỗ trợ
+            </a>
+
+        </nav>
+
+
+
+        <!-- ACCOUNT -->
+
+        <div class="nav-actions">
+
+
+            {% if session.get("user_id") %}
+
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="btn-login"
+                >
+                    Dashboard
+                </a>
+
+
+                <a
+                    href="{{ url_for('logout') }}"
+                    class="btn-primary small"
+                >
+                    Đăng xuất
+                </a>
+
+
+            {% else %}
+
+
+                <a
+                    href="{{ url_for('login') }}"
+                    class="btn-login"
+                >
+                    Đăng nhập
+                </a>
+
+
+                <a
+                    href="{{ url_for('register') }}"
+                    class="btn-primary small"
+                >
+                    Học ngay
+                </a>
+
+
+            {% endif %}
+
+
+            <button
+                class="menu-button"
+                id="menuButton"
+                aria-label="Mở menu"
+            >
+                ☰
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</header>
+
+
+
+<main>
+
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="hero" id="home">
+
+
+    <div class="container hero-container">
+
+
+
+        <!-- HERO LEFT -->
+
+        <div class="hero-content">
+
+
+            <div class="badge">
+
+                <span class="badge-dot"></span>
+
+                HỌC PYTHON THÔNG MINH HƠN CÙNG AI
+
+            </div>
+
+
+
+            <h1>
+
+                Học lập trình Python
+
+                <span class="gradient-text">
+                    dễ hiểu hơn
+                </span>
+
+                mỗi ngày.
+
+            </h1>
+
+
+
+            <p class="hero-description">
+
+                Nền tảng học Python dành cho sinh viên,
+                kết hợp bài học trực quan, bài tập thực hành,
+                quiz và trợ lý AI giúp bạn hiểu lỗi code,
+                phát hiện điểm yếu và học đúng nội dung cần thiết.
+
+            </p>
+
+
+
+            <div class="hero-buttons">
+
+
+                {% if session.get("user_id") %}
+
+
+                    <a
+                        href="{{ url_for('dashboard') }}"
+                        class="btn-primary"
+                    >
+
+                        <span>▶</span>
+
+                        Tiếp tục học
+
+                    </a>
+
+
+                {% else %}
+
+
+                    <a
+                        href="{{ url_for('register') }}"
+                        class="btn-primary"
+                    >
+
+                        <span>▶</span>
+
+                        Bắt đầu học miễn phí
+
+                    </a>
+
+
+                {% endif %}
+
+
+
+                <a
+                    href="#ai"
+                    class="btn-secondary"
+                >
+
+                    ✨ Khám phá AI
+
+                </a>
+
+
+            </div>
+
+
+
+            <div class="hero-note">
+
+                <span>
+                    ✓ Python cơ bản
+                </span>
+
+                <span>
+                    ✓ Quiz thực hành
+                </span>
+
+                <span>
+                    ✓ AI giải thích
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- HERO CODE -->
+
+        <div class="hero-visual">
+
+
+            <div class="code-window">
+
+
+                <!-- WINDOW HEADER -->
+
+                <div class="window-header">
+
+
+                    <div class="window-dots">
+
+                        <span class="dot red"></span>
+
+                        <span class="dot yellow"></span>
+
+                        <span class="dot green"></span>
+
+                    </div>
+
+
+                    <div class="file-name">
+                        🐍 main.py
+                    </div>
+
+
+                    <div class="window-status">
+                        Python
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- CODE -->
+
+                <div class="code-content">
+
+
+                    <div class="code-line">
+
+                        <span class="line-number">
+                            1
+                        </span>
+
+                        <span>
+
+                            <span class="purple">
+                                def
+                            </span>
+
+                            <span class="blue">
+                                hoc_python
+                            </span>():
+
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="code-line">
+
+                        <span class="line-number">
+                            2
+                        </span>
+
+                        <span class="indent">
+
+                            muc_tieu =
+
+                            <span class="orange">
+                                "Trở thành Python Developer"
+                            </span>
+
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="code-line">
+
+                        <span class="line-number">
+                            3
+                        </span>
+
+                        <span class="indent">
+
+                            kien_thuc =
+
+                            <span class="green">
+                                0
+                            </span>
+
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="code-line">
+
+                        <span class="line-number">
+                            4
+                        </span>
+
+                        <span></span>
+
+                    </div>
+
+
+
+                    <div class="code-line">
+
+                        <span class="line-number">
+                            5
+                        </span>
+
+                        <span class="indent">
+
+                            <span class="purple">
+                                while
+                            </span>
+
+                            kien_thuc
+
+                            <span class="pink">
+                                &lt;
+                            </span>
+
+                            <span class="green">
+                                100
+                            </span>:
+
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="code-line">
+
+                        <span class="line-number">
+                            6
+                        </span>
+
+                        <span class="indent-double">
+
+                            kien_thuc +=
+
+                            <span class="green">
+                                1
+                            </span>
+
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="code-line">
+
+                        <span class="line-number">
+                            7
+                        </span>
+
+                        <span class="indent-double">
+
+                            <span class="blue">
+                                print
+                            </span>(
+
+                            <span class="orange">
+                                "Tiếp tục cố gắng! 🚀"
+                            </span>)
+
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="code-line">
+
+                        <span class="line-number">
+                            8
+                        </span>
+
+                        <span></span>
+
+                    </div>
+
+
+
+                    <div class="code-line">
+
+                        <span class="line-number">
+                            9
+                        </span>
+
+                        <span class="blue">
+                            hoc_python()
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- AI SUGGESTION -->
+
+                <div class="ai-suggestion">
+
+
+                    <div class="ai-icon">
+                        ✨
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            PyLearn AI
+                        </strong>
+
+
+                        <p>
+
+                            Vòng lặp
+
+                            <b>while</b>
+
+                            sẽ tiếp tục chạy cho đến khi
+
+                            <b>
+                                kien_thuc = 100
+                            </b>.
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- FLOATING STATS -->
+
+            <div class="floating-card card-progress">
+
+
+                <div class="mini-icon blue-icon">
+                    📈
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Tiến độ hôm nay
+                    </span>
+
+                    <strong>
+                        +12%
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="floating-card card-streak">
+
+
+                <div class="mini-icon yellow-icon">
+                    🔥
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Chuỗi học tập
+                    </span>
+
+                    <strong>
+                        7 ngày
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     TECHNOLOGY
+========================================= -->
+
+<section class="technology">
+
+
+    <div class="container">
+
+
+        <p class="section-mini-title">
+
+            Nền tảng được xây dựng với
+
+        </p>
+
+
+        <div class="tech-list">
+
+            <div>
+                🐍 Python
+            </div>
+
+            <div>
+                🌐 Flask
+            </div>
+
+            <div>
+                🧠 Artificial Intelligence
+            </div>
+
+            <div>
+                📊 Learning Analytics
+            </div>
+
+            <div>
+                ⚡ Smart Quiz
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================================
+     FEATURES
+========================================= -->
+
+<section
+    class="section"
+    id="features"
+>
+
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+
+            <div class="badge center">
+
+                ✨ HỌC THÔNG MINH
+
+            </div>
+
+
+            <h2>
+
+                Mọi thứ bạn cần để
+
+                <span>
+                    học Python hiệu quả
+                </span>
+
+            </h2>
+
+
+            <p>
+
+                Không chỉ xem lý thuyết.
+                PyLearn AI giúp bạn học,
+                thực hành, kiểm tra và hiểu rõ
+                điểm mạnh - điểm yếu của chính mình.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="features-grid">
+
+
+            <!-- FEATURE 1 -->
+
+            <article class="feature-card">
+
+
+                <div class="feature-icon">
+                    📚
+                </div>
+
+
+                <h3>
+                    Bài học trực quan
+                </h3>
+
+
+                <p>
+
+                    Nội dung Python được chia theo từng chủ đề
+                    từ cơ bản đến nâng cao với ví dụ dễ hiểu.
+
+                </p>
+
+
+                <div class="feature-tag">
+                    6+ chủ đề
+                </div>
+
+
+            </article>
+
+
+
+            <!-- FEATURE 2 -->
+
+            <article class="feature-card featured">
+
+
+                <div class="feature-badge">
+                    AI
+                </div>
+
+
+                <div class="feature-icon">
+                    🤖
+                </div>
+
+
+                <h3>
+                    AI giải thích code
+                </h3>
+
+
+                <p>
+
+                    AI hỗ trợ phân tích lỗi,
+                    giải thích code và đưa ra gợi ý
+                    thay vì chỉ cung cấp đáp án.
+
+                </p>
+
+
+                <div class="feature-tag">
+                    Hỗ trợ 24/7
+                </div>
+
+
+            </article>
+
+
+
+            <!-- FEATURE 3 -->
+
+            <article class="feature-card">
+
+
+                <div class="feature-icon">
+                    📝
+                </div>
+
+
+                <h3>
+                    Quiz thông minh
+                </h3>
+
+
+                <p>
+
+                    Kiểm tra kiến thức sau mỗi bài học
+                    và tự động lưu kết quả của người học.
+
+                </p>
+
+
+                <div class="feature-tag">
+                    Chấm điểm tự động
+                </div>
+
+
+            </article>
+
+
+
+            <!-- FEATURE 4 -->
+
+            <article class="feature-card">
+
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+
+                <h3>
+                    Theo dõi tiến độ
+                </h3>
+
+
+                <p>
+
+                    Biết chính xác bạn đã học đến đâu,
+                    phần nào còn yếu và cần ôn tập lại.
+
+                </p>
+
+
+                <div class="feature-tag">
+                    Cá nhân hóa
+                </div>
+
+
+            </article>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================================
+     COURSE
+========================================= -->
+
+<section
+    class="section courses-section"
+    id="courses"
+>
+
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+
+            <div class="badge center">
+                🐍 LỘ TRÌNH PYTHON
+            </div>
+
+
+            <h2>
+
+                Học từng bước,
+
+                <span>
+                    không bị mất gốc
+                </span>
+
+            </h2>
+
+
+            <p>
+
+                Lộ trình tập trung Python cơ bản,
+                phù hợp với sinh viên mới bắt đầu lập trình.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="course-grid">
+
+
+            <!-- COURSE 1 -->
+
+            <article class="course-card">
+
+
+                <div class="course-number">
+                    01
+                </div>
+
+
+                <div class="course-icon">
+                    💻
+                </div>
+
+
+                <span class="course-level beginner">
+                    Cơ bản
+                </span>
+
+
+                <h3>
+                    Giới thiệu Python
+                </h3>
+
+
+                <p>
+
+                    Làm quen với Python,
+                    cú pháp và chương trình đầu tiên.
+
+                </p>
+
+
+                <div class="course-info">
+
+                    <span>
+                        📖 5 bài
+                    </span>
+
+                    <span>
+                        ⏱ 35 phút
+                    </span>
+
+                </div>
+
+
+                {% if session.get("user_id") %}
+
+                    <a
+                        href="{{ url_for('dashboard') }}"
+                        class="course-button"
+                    >
+                        Bắt đầu học →
+                    </a>
+
+                {% else %}
+
+                    <a
+                        href="{{ url_for('register') }}"
+                        class="course-button"
+                    >
+                        Bắt đầu học →
+                    </a>
+
+                {% endif %}
+
+
+            </article>
+
+
+
+            <!-- COURSE 2 -->
+
+            <article class="course-card">
+
+
+                <div class="course-number">
+                    02
+                </div>
+
+
+                <div class="course-icon">
+                    🔢
+                </div>
+
+
+                <span class="course-level beginner">
+                    Cơ bản
+                </span>
+
+
+                <h3>
+                    Biến & kiểu dữ liệu
+                </h3>
+
+
+                <p>
+
+                    String, Integer, Float,
+                    Boolean và cách sử dụng biến.
+
+                </p>
+
+
+                <div class="course-info">
+
+                    <span>
+                        📖 7 bài
+                    </span>
+
+                    <span>
+                        ⏱ 45 phút
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('login') }}"
+                    class="course-button"
+                >
+                    Xem bài học →
+                </a>
+
+
+            </article>
+
+
+
+            <!-- COURSE 3 -->
+
+            <article class="course-card">
+
+
+                <div class="course-number">
+                    03
+                </div>
+
+
+                <div class="course-icon">
+                    🔀
+                </div>
+
+
+                <span class="course-level medium">
+                    Quan trọng
+                </span>
+
+
+                <h3>
+                    Điều kiện If - Else
+                </h3>
+
+
+                <p>
+
+                    Xây dựng chương trình biết
+                    đưa ra quyết định theo điều kiện.
+
+                </p>
+
+
+                <div class="course-info">
+
+                    <span>
+                        📖 6 bài
+                    </span>
+
+                    <span>
+                        ⏱ 50 phút
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('login') }}"
+                    class="course-button"
+                >
+                    Xem bài học →
+                </a>
+
+
+            </article>
+
+
+
+            <!-- COURSE 4 -->
+
+            <article class="course-card">
+
+
+                <div class="course-number">
+                    04
+                </div>
+
+
+                <div class="course-icon">
+                    🔁
+                </div>
+
+
+                <span class="course-level medium">
+                    Quan trọng
+                </span>
+
+
+                <h3>
+                    Vòng lặp
+                </h3>
+
+
+                <p>
+
+                    Hiểu và sử dụng vòng lặp
+                    For, While một cách chính xác.
+
+                </p>
+
+
+                <div class="course-info">
+
+                    <span>
+                        📖 8 bài
+                    </span>
+
+                    <span>
+                        ⏱ 60 phút
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('login') }}"
+                    class="course-button"
+                >
+                    Xem bài học →
+                </a>
+
+
+            </article>
+
+
+
+            <!-- COURSE 5 -->
+
+            <article class="course-card">
+
+
+                <div class="course-number">
+                    05
+                </div>
+
+
+                <div class="course-icon">
+                    📦
+                </div>
+
+
+                <span class="course-level advanced">
+                    Mở rộng
+                </span>
+
+
+                <h3>
+                    List & Dictionary
+                </h3>
+
+
+                <p>
+
+                    Lưu trữ và xử lý nhiều dữ liệu
+                    trong chương trình Python.
+
+                </p>
+
+
+                <div class="course-info">
+
+                    <span>
+                        📖 9 bài
+                    </span>
+
+                    <span>
+                        ⏱ 70 phút
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('login') }}"
+                    class="course-button"
+                >
+                    Xem bài học →
+                </a>
+
+
+            </article>
+
+
+
+            <!-- COURSE 6 -->
+
+            <article class="course-card">
+
+
+                <div class="course-number">
+                    06
+                </div>
+
+
+                <div class="course-icon">
+                    ⚙️
+                </div>
+
+
+                <span class="course-level advanced">
+                    Mở rộng
+                </span>
+
+
+                <h3>
+                    Hàm Function
+                </h3>
+
+
+                <p>
+
+                    Tổ chức chương trình tốt hơn,
+                    tái sử dụng code hiệu quả.
+
+                </p>
+
+
+                <div class="course-info">
+
+                    <span>
+                        📖 7 bài
+                    </span>
+
+                    <span>
+                        ⏱ 55 phút
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('login') }}"
+                    class="course-button"
+                >
+                    Xem bài học →
+                </a>
+
+
+            </article>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================================
+     AI
+========================================= -->
+
+<section
+    class="section ai-section"
+    id="ai"
+>
+
+
+    <div class="container ai-container">
+
+
+
+        <!-- LEFT -->
+
+        <div class="ai-content">
+
+
+            <div class="badge">
+                🤖 PYTHON AI ASSISTANT
+            </div>
+
+
+            <h2>
+
+                Gặp lỗi code?
+
+                <span>
+                    Hỏi AI ngay.
+                </span>
+
+            </h2>
+
+
+            <p>
+
+                Thay vì mất nhiều thời gian tìm lỗi,
+                trợ lý AI giúp sinh viên hiểu nguyên nhân,
+                hướng sửa và kiến thức liên quan đến lỗi đó.
+
+            </p>
+
+
+
+            <div class="ai-benefits">
+
+
+                <div class="benefit">
+
+                    <div>
+                        ✓
+                    </div>
+
+                    <span>
+                        Giải thích lỗi Python bằng tiếng Việt
+                    </span>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div>
+                        ✓
+                    </div>
+
+                    <span>
+                        Phân tích code từng bước
+                    </span>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div>
+                        ✓
+                    </div>
+
+                    <span>
+                        Không chỉ đưa đáp án, AI đưa gợi ý
+                    </span>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div>
+                        ✓
+                    </div>
+
+                    <span>
+                        Gợi ý kiến thức cần học lại
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            {% if session.get("user_id") %}
+
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="btn-primary"
+                >
+                    ✨ Thử trợ lý AI
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{{ url_for('login') }}"
+                    class="btn-primary"
+                >
+                    ✨ Thử trợ lý AI
+                </a>
+
+            {% endif %}
+
+
+        </div>
+
+
+
+        <!-- CHAT -->
+
+        <div class="chat-card">
+
+
+            <div class="chat-header">
+
+
+                <div class="ai-profile">
+
+
+                    <div class="ai-avatar">
+                        ✨
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            PyLearn AI
+                        </strong>
+
+                        <span>
+
+                            <i></i>
+
+                            Đang hoạt động
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="chat-more">
+                    •••
+                </div>
+
+
+            </div>
+
+
+
+            <div class="chat-body">
+
+
+                <div class="message user-message">
+
+
+                    <div class="message-content">
+
+                        Tại sao code này của mình bị lỗi?
+
+
+                        <div class="mini-code">
+
+                            for i in range(5)<br>
+
+                            &nbsp;&nbsp;&nbsp;&nbsp;print(i)
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="message ai-message">
+
+
+                    <div class="message-avatar">
+                        ✨
+                    </div>
+
+
+                    <div class="message-content">
+
+
+                        Bạn đang thiếu dấu
+
+                        <strong>:</strong>
+
+                        ở cuối câu lệnh
+
+                        <strong>for</strong>.
+
+
+
+                        <div class="correct-code">
+
+
+                            <span>
+                                ✓ Code đúng:
+                            </span>
+
+
+                            <code>
+
+                                for i in range(5):<br>
+
+                                &nbsp;&nbsp;&nbsp;&nbsp;print(i)
+
+                            </code>
+
+
+                        </div>
+
+
+                        <p>
+
+                            Trong Python,
+                            dấu <strong>:</strong>
+                            được dùng để bắt đầu một khối lệnh.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="chat-input">
+
+
+                <span>
+                    Nhập câu hỏi về Python...
+                </span>
+
+
+                <button>
+                    ➤
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================================
+     ANALYTICS
+========================================= -->
+
+<section class="section dashboard-section">
+
+
+    <div class="container">
+
+
+        <div class="dashboard-card">
+
+
+
+            <div class="dashboard-text">
+
+
+                <div class="badge">
+                    📊 LEARNING ANALYTICS
+                </div>
+
+
+                <h2>
+
+                    Biết chính xác
+
+                    <span>
+                        bạn đang yếu ở đâu
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Hệ thống lưu kết quả học tập,
+                    phân tích độ chính xác theo từng chủ đề
+                    và gợi ý nội dung cần ôn tập.
+
+                </p>
+
+
+
+                <div class="dashboard-stats">
+
+
+                    <div>
+
+                        <strong>
+                            76%
+                        </strong>
+
+                        <span>
+                            Tiến độ khóa học
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            8.4
+                        </strong>
+
+                        <span>
+                            Điểm trung bình
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            24
+                        </strong>
+
+                        <span>
+                            Bài đã hoàn thành
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- PROGRESS PANEL -->
+
+            <div class="progress-panel">
+
+
+                <div class="progress-header">
+
+
+                    <div>
+
+                        <span>
+                            Tổng quan học tập
+                        </span>
+
+                        <h3>
+                            Tiến độ của bạn
+                        </h3>
+
+                    </div>
+
+
+                    <span class="week">
+                        Tuần này
+                    </span>
+
+
+                </div>
+
+
+
+                <div class="progress-main">
+
+
+                    <div class="progress-circle">
+
+
+                        <div class="progress-circle-inner">
+
+                            <strong>
+                                76%
+                            </strong>
+
+                            <span>
+                                Hoàn thành
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="topic-progress">
+
+
+                        <div class="topic">
+
+                            <div class="topic-title">
+
+                                <span>
+                                    Biến & dữ liệu
+                                </span>
+
+                                <strong>
+                                    92%
+                                </strong>
+
+                            </div>
+
+                            <div class="bar">
+                                <span style="width: 92%"></span>
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="topic">
+
+                            <div class="topic-title">
+
+                                <span>
+                                    If - Else
+                                </span>
+
+                                <strong>
+                                    81%
+                                </strong>
+
+                            </div>
+
+                            <div class="bar">
+                                <span style="width: 81%"></span>
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="topic">
+
+                            <div class="topic-title">
+
+                                <span>
+                                    Vòng lặp
+                                </span>
+
+                                <strong class="warning-text">
+                                    58%
+                                </strong>
+
+                            </div>
+
+                            <div class="bar warning">
+                                <span style="width: 58%"></span>
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="topic">
+
+                            <div class="topic-title">
+
+                                <span>
+                                    Function
+                                </span>
+
+                                <strong>
+                                    73%
+                                </strong>
+
+                            </div>
+
+                            <div class="bar">
+                                <span style="width: 73%"></span>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="recommendation">
+
+
+                    <span>
+                        💡
+                    </span>
+
+
+                    <div>
+
+
+                        <strong>
+                            Gợi ý từ AI
+                        </strong>
+
+
+                        <p>
+
+                            Bạn nên ôn lại phần
+
+                            <b>
+                                vòng lặp While
+                            </b>
+
+                            trước khi học bài tiếp theo.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================================
+     CTA
+========================================= -->
+
+<section class="cta-section">
+
+
+    <div class="container">
+
+
+        <div class="cta-card">
+
+
+            <div class="cta-decoration decoration-1"></div>
+
+            <div class="cta-decoration decoration-2"></div>
+
+
+
+            <div class="cta-content">
+
+
+                <span class="cta-icon">
+                    🐍
+                </span>
+
+
+                <h2>
+                    Sẵn sàng bắt đầu học Python?
+                </h2>
+
+
+                <p>
+
+                    Bắt đầu từ những kiến thức cơ bản
+                    và tiến bộ từng ngày cùng PyLearn AI.
+
+                </p>
+
+
+
+                {% if session.get("user_id") %}
+
+
+                    <a
+                        href="{{ url_for('dashboard') }}"
+                        class="btn-white"
+                    >
+
+                        Tiếp tục học
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+                {% else %}
+
+
+                    <a
+                        href="{{ url_for('register') }}"
+                        class="btn-white"
+                    >
+
+                        Bắt đầu học ngay
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer class="footer">
+
+
+    <div class="container footer-container">
+
+
+
+        <div>
+
+
+            <a
+                href="#home"
+                class="logo"
+            >
+
+
+                <div class="logo-icon">
+
+                    <span>
+                        &lt;/&gt;
+                    </span>
+
+                </div>
+
+
+                <div class="logo-text">
+
+                    <strong>
+                        PyLearn
+                    </strong>
+
+                    <span>
+                        AI
+                    </span>
+
+                </div>
+
+
+            </a>
+
+
+
+            <p class="footer-description">
+
+                Hệ thống hỗ trợ học lập trình Python
+                tích hợp trí tuệ nhân tạo.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="footer-info">
+
+
+            <span>
+                Đồ án cơ sở 2
+            </span>
+
+
+            <strong>
+                Quốc & Nhân
+            </strong>
+
+
+            <span>
+                VKU © 2026
+            </span>
+
+
+        </div>
+
+
+    </div>
+
+
+</footer>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+
+    const menuButton =
+        document.getElementById("menuButton");
+
+
+    const navLinks =
+        document.getElementById("navLinks");
+
+
+
+    if (menuButton) {
+
+        menuButton.addEventListener(
+            "click",
+            function () {
+
+                navLinks.classList.toggle(
+                    "active"
+                );
+
+            }
+        );
+
+    }
+
+
+
+    document
+        .querySelectorAll(".nav-links a")
+        .forEach(function (link) {
+
+            link.addEventListener(
+                "click",
+                function () {
+
+                    navLinks.classList.remove(
+                        "active"
+                    );
+
+                }
+            );
+
+        });
+
+
+</script>
+
+
+</body>
+
+</html>

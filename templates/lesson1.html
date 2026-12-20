@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Bài 01 - Giới thiệu Python
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body class="lesson-page">
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="lesson-navbar">
+
+    <div class="container lesson-navbar-inner">
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="back-dashboard"
+        >
+            ← Dashboard
+        </a>
+
+
+        <div class="lesson-brand">
+
+            <span>🐍</span>
+
+            PyLearn AI
+
+        </div>
+
+
+        <span class="lesson-number">
+            Bài 01 / 06
+        </span>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="lesson-main">
+
+
+<div class="container lesson-layout">
+
+
+    <!-- =================================================
+         CONTENT
+    ================================================== -->
+
+    <article class="lesson-content">
+
+
+        <div class="lesson-badge">
+            PYTHON CƠ BẢN
+        </div>
+
+
+        <h1>
+            Giới thiệu Python
+        </h1>
+
+
+        <p class="lesson-intro">
+
+            Trong bài học đầu tiên,
+            chúng ta sẽ tìm hiểu Python là gì,
+            tại sao Python phổ biến
+            và viết chương trình Python đầu tiên.
+
+        </p>
+
+
+
+        <!-- =================================================
+             1
+        ================================================== -->
+
+        <section class="lesson-block">
+
+
+            <h2>
+                1. Python là gì?
+            </h2>
+
+
+            <p>
+
+                Python là một ngôn ngữ lập trình
+                có cú pháp đơn giản,
+                dễ đọc và dễ học.
+
+            </p>
+
+
+            <p>
+
+                Python được sử dụng trong nhiều lĩnh vực
+                như phát triển website,
+                xử lý dữ liệu,
+                tự động hóa
+                và trí tuệ nhân tạo.
+
+            </p>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             2
+        ================================================== -->
+
+        <section class="lesson-block">
+
+
+            <h2>
+                2. Chương trình Python đầu tiên
+            </h2>
+
+
+            <p>
+
+                Để hiển thị nội dung ra màn hình,
+                chúng ta sử dụng hàm
+
+                <strong>
+                    print()
+                </strong>.
+
+            </p>
+
+
+
+            <div class="lesson-code">
+
+
+                <div class="lesson-code-header">
+
+                    <span>
+                        🐍 Python
+                    </span>
+
+                    <span>
+                        main.py
+                    </span>
+
+                </div>
+
+
+                <pre><code>print("Hello, PyLearn AI!")</code></pre>
+
+
+            </div>
+
+
+
+            <div class="lesson-result">
+
+
+                <span>
+                    OUTPUT
+                </span>
+
+
+                <strong>
+                    Hello, PyLearn AI!
+                </strong>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             3
+        ================================================== -->
+
+        <section class="lesson-block">
+
+
+            <h2>
+                3. Giải thích
+            </h2>
+
+
+
+            <div class="lesson-explain-card">
+
+                <strong>
+                    print
+                </strong>
+
+                <p>
+
+                    Là hàm dùng để hiển thị
+                    dữ liệu ra màn hình.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="lesson-explain-card">
+
+                <strong>
+                    "Hello, PyLearn AI!"
+                </strong>
+
+                <p>
+
+                    Đây là một chuỗi ký tự
+                    được đặt bên trong dấu ngoặc kép.
+
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             4 - VS CODE PLAYGROUND
+        ================================================== -->
+
+        <section class="lesson-block">
+
+
+            <div class="practice-heading">
+
+
+                <div>
+
+                    <h2>
+                        4. Thực hành ngay
+                    </h2>
+
+
+                    <p>
+
+                        Viết Python trực tiếp trên website
+                        và chạy chương trình như một IDE thật.
+
+                    </p>
+
+                </div>
+
+
+                <div class="practice-live">
+
+                    <span></span>
+
+                    PYTHON RUNNER
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =============================================
+                 VS CODE
+            ============================================== -->
+
+            <div class="vscode-window">
+
+
+                <!-- TOP TITLE BAR -->
+
+                <div class="vscode-titlebar">
+
+
+                    <div class="vscode-title-left">
+
+
+                        <div class="vscode-app-icon">
+
+                            &lt;/&gt;
+
+                        </div>
+
+
+                        <span>
+                            PyLearn Code
+                        </span>
+
+
+                    </div>
+
+
+                    <div class="vscode-title-center">
+
+                        playground.py — PyLearn AI
+
+                    </div>
+
+
+                    <div class="vscode-window-buttons">
+
+                        <span>−</span>
+
+                        <span>□</span>
+
+                        <span>×</span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- MENU -->
+
+                <div class="vscode-menubar">
+
+
+                    <div class="vscode-menu-items">
+
+                        <span>File</span>
+
+                        <span>Edit</span>
+
+                        <span>Selection</span>
+
+                        <span>View</span>
+
+                        <span>Run</span>
+
+                        <span>Terminal</span>
+
+                    </div>
+
+
+                    <div class="vscode-run-top">
+
+                        <button
+                            type="button"
+                            onclick="runPythonCode()"
+                            id="runTopButton"
+                        >
+
+                            ▶
+
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- WORK AREA -->
+
+                <div class="vscode-workspace">
+
+
+                    <!-- ACTIVITY BAR -->
+
+                    <div class="vscode-activitybar">
+
+
+                        <div class="activity-icon active">
+                            ◫
+                        </div>
+
+                        <div class="activity-icon">
+                            ⌕
+                        </div>
+
+                        <div class="activity-icon">
+                            ⑂
+                        </div>
+
+                        <div class="activity-icon">
+                            ▷
+                        </div>
+
+
+                        <div class="activity-spacer"></div>
+
+
+                        <div class="activity-icon">
+                            ⚙
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- EXPLORER -->
+
+                    <div class="vscode-explorer">
+
+
+                        <div class="explorer-title">
+
+                            EXPLORER
+
+                        </div>
+
+
+                        <div class="explorer-project">
+
+                            ▾ PYLEARN
+
+                        </div>
+
+
+                        <div class="explorer-file active">
+
+                            <span>
+                                🐍
+                            </span>
+
+                            playground.py
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- EDITOR -->
+
+                    <div class="vscode-editor-panel">
+
+
+                        <!-- TAB -->
+
+                        <div class="vscode-tabs">
+
+
+                            <div class="vscode-tab active">
+
+                                <span class="python-file-icon">
+                                    🐍
+                                </span>
+
+                                playground.py
+
+                                <span class="tab-close">
+                                    ×
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <!-- BREADCRUMB -->
+
+                        <div class="vscode-breadcrumb">
+
+                            PyLearn
+
+                            <span>›</span>
+
+                            playground.py
+
+                        </div>
+
+
+
+                        <!-- EDITOR AREA -->
+
+                        <div class="vscode-editor-wrapper">
+
+
+                            <div
+                                class="vscode-line-numbers"
+                                id="lineNumbers"
+                            ></div>
+
+
+                            <textarea
+                                id="pythonCode"
+                                class="vscode-code-editor"
+                                spellcheck="false"
+                                autocomplete="off"
+                                autocorrect="off"
+                                autocapitalize="off"
+                            >name = "Quốc"
+print("Tôi đang học", name)</textarea>
+
+
+                        </div>
+
+
+
+                        <!-- STATUS BAR -->
+
+                        <div class="vscode-statusbar">
+
+
+                            <div class="status-left">
+
+                                <span>
+                                    ⑂ main
+                                </span>
+
+                                <span>
+                                    ⓧ 0
+                                </span>
+
+                                <span>
+                                    ⚠ 0
+                                </span>
+
+                            </div>
+
+
+                            <div class="status-right">
+
+                                <span id="cursorPosition">
+
+                                    Ln 1, Col 1
+
+                                </span>
+
+                                <span>
+                                    Spaces: 4
+                                </span>
+
+                                <span>
+                                    UTF-8
+                                </span>
+
+                                <span>
+                                    CRLF
+                                </span>
+
+                                <span>
+                                    { } Python
+                                </span>
+
+                                <span>
+                                    Python 3.11
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     TERMINAL
+                ================================================== -->
+
+                <div class="vscode-terminal">
+
+
+                    <!-- TABS -->
+
+                    <div class="terminal-tabs">
+
+
+                        <div class="terminal-tabs-left">
+
+                            <button>
+                                PROBLEMS
+                            </button>
+
+                            <button>
+                                OUTPUT
+                            </button>
+
+                            <button class="active">
+                                TERMINAL
+                            </button>
+
+                        </div>
+
+
+                        <div class="terminal-actions">
+
+                            <span>
+                                powershell
+                            </span>
+
+                            <button
+                                type="button"
+                                onclick="clearOutput()"
+                            >
+                                🗑
+                            </button>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- TERMINAL BODY -->
+
+                    <div
+                        class="vscode-terminal-body"
+                        id="terminalBody"
+                    >
+
+
+                        <div class="terminal-welcome">
+
+                            <span class="terminal-prompt">
+                                PS PyLearn:\playground&gt;
+                            </span>
+
+                            <span class="terminal-cursor">
+                                ▌
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- RUN BAR -->
+
+                    <div class="vscode-runbar">
+
+
+                        <div class="run-help">
+
+                            <span>
+                                Ctrl
+                            </span>
+
+                            +
+
+                            <span>
+                                Enter
+                            </span>
+
+                            để chạy nhanh
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            id="runCodeButton"
+                            onclick="runPythonCode()"
+                        >
+
+                            <span>
+                                ▶
+                            </span>
+
+                            Chạy Python
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- TIP -->
+
+            <div class="playground-tip">
+
+
+                <span class="tip-icon">
+                    💡
+                </span>
+
+
+                <div>
+
+
+                    <strong>
+                        Mẹo
+                    </strong>
+
+
+                    <p>
+
+                        Muốn hiển thị tên Quốc,
+                        bạn có thể viết
+
+                        <code>
+                            name = "Quốc"
+                        </code>
+
+                        rồi
+
+                        <code>
+                            print("Tôi đang học", name)
+                        </code>.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             COMPLETE
+        ================================================== -->
+
+        <form
+            method="POST"
+            action="{{ url_for('complete_lesson_one') }}"
+        >
+
+
+            <button
+                type="submit"
+                class="complete-lesson-button"
+            >
+
+
+                <span>
+                    ✓ Hoàn thành bài học
+                </span>
+
+
+                <span>
+                    +100 XP
+                </span>
+
+
+            </button>
+
+
+        </form>
+
+
+    </article>
+
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="lesson-sidebar">
+
+
+        <div class="lesson-sidebar-card">
+
+
+            <span>
+                TIẾN ĐỘ
+            </span>
+
+
+            <h3>
+                Python cơ bản
+            </h3>
+
+
+
+            <div class="sidebar-lesson active">
+
+                <span>
+                    01
+                </span>
+
+                Giới thiệu Python
+
+            </div>
+
+
+            <div class="sidebar-lesson">
+
+                <span>
+                    02
+                </span>
+
+                Biến & kiểu dữ liệu
+
+            </div>
+
+
+            <div class="sidebar-lesson">
+
+                <span>
+                    03
+                </span>
+
+                If - Else
+
+            </div>
+
+
+            <div class="sidebar-lesson">
+
+                <span>
+                    04
+                </span>
+
+                Vòng lặp
+
+            </div>
+
+
+            <div class="sidebar-lesson">
+
+                <span>
+                    05
+                </span>
+
+                List & Dictionary
+
+            </div>
+
+
+            <div class="sidebar-lesson">
+
+                <span>
+                    06
+                </span>
+
+                Function
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+</div>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+const codeEditor =
+    document.getElementById(
+        "pythonCode"
+    );
+
+
+const lineNumbers =
+    document.getElementById(
+        "lineNumbers"
+    );
+
+
+const terminalBody =
+    document.getElementById(
+        "terminalBody"
+    );
+
+
+const cursorPosition =
+    document.getElementById(
+        "cursorPosition"
+    );
+
+
+
+/* =====================================================
+   LINE NUMBERS
+===================================================== */
+
+function updateLineNumbers() {
+
+
+    const lines =
+        codeEditor
+            .value
+            .split("\n")
+            .length;
+
+
+    let numbers = "";
+
+
+    for (
+        let i = 1;
+        i <= lines;
+        i++
+    ) {
+
+        numbers +=
+            `<div>${i}</div>`;
+
+    }
+
+
+    lineNumbers.innerHTML =
+        numbers;
+
+
+}
+
+
+
+/* =====================================================
+   CURSOR POSITION
+===================================================== */
+
+function updateCursorPosition() {
+
+
+    const position =
+        codeEditor.selectionStart;
+
+
+    const beforeCursor =
+        codeEditor
+            .value
+            .substring(
+                0,
+                position
+            );
+
+
+    const lines =
+        beforeCursor
+            .split("\n");
+
+
+    const line =
+        lines.length;
+
+
+    const column =
+        lines[
+            lines.length - 1
+        ].length + 1;
+
+
+    cursorPosition.textContent =
+        `Ln ${line}, Col ${column}`;
+
+
+}
+
+
+
+/* =====================================================
+   SYNC SCROLL
+===================================================== */
+
+codeEditor.addEventListener(
+    "scroll",
+    function () {
+
+        lineNumbers.scrollTop =
+            codeEditor.scrollTop;
+
+    }
+);
+
+
+
+/* =====================================================
+   UPDATE
+===================================================== */
+
+codeEditor.addEventListener(
+    "input",
+    function () {
+
+        updateLineNumbers();
+
+        updateCursorPosition();
+
+    }
+);
+
+
+codeEditor.addEventListener(
+    "click",
+    updateCursorPosition
+);
+
+
+codeEditor.addEventListener(
+    "keyup",
+    updateCursorPosition
+);
+
+
+
+/* =====================================================
+   TAB = 4 SPACES
+===================================================== */
+
+codeEditor.addEventListener(
+    "keydown",
+    function (event) {
+
+
+        if (
+            event.key === "Tab"
+        ) {
+
+
+            event.preventDefault();
+
+
+            const start =
+                this.selectionStart;
+
+
+            const end =
+                this.selectionEnd;
+
+
+            this.value =
+                this.value.substring(
+                    0,
+                    start
+                )
+                +
+                "    "
+                +
+                this.value.substring(
+                    end
+                );
+
+
+            this.selectionStart =
+                this.selectionEnd =
+                    start + 4;
+
+
+            updateLineNumbers();
+
+            updateCursorPosition();
+
+
+        }
+
+
+
+        /* CTRL + ENTER */
+
+        if (
+            event.ctrlKey
+            &&
+            event.key === "Enter"
+        ) {
+
+
+            event.preventDefault();
+
+
+            runPythonCode();
+
+
+        }
+
+
+    }
+);
+
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHtml(text) {
+
+
+    return text
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        );
+
+
+
+}
+
+
+
+/* =====================================================
+   FORMAT PYTHON ERROR
+===================================================== */
+
+function formatPythonError(text) {
+
+
+    let result =
+        text || "";
+
+
+    /* Đổi đường dẫn backend thành file đẹp */
+
+    result =
+        result.replace(
+            /File "<string>", line \d+, in <module>\s*/g,
+            ""
+        );
+
+
+    result =
+        result.replace(
+            /File "<PyLearn>"/g,
+            'File "playground.py"'
+        );
+
+
+    return result.trim();
+
+
+}
+
+
+
+/* =====================================================
+   ADD TERMINAL COMMAND
+===================================================== */
+
+function addTerminalCommand() {
+
+
+    const command =
+        document.createElement(
+            "div"
+        );
+
+
+    command.className =
+        "terminal-command";
+
+
+    command.innerHTML =
+
+        `<span class="terminal-prompt">
+            PS PyLearn:\\playground&gt;
+        </span>
+
+        <span class="terminal-command-text">
+            python playground.py
+        </span>`;
+
+
+    terminalBody.appendChild(
+        command
+    );
+
+
+}
+
+
+
+/* =====================================================
+   RUN PYTHON
+===================================================== */
+
+async function runPythonCode() {
+
+
+    const code =
+        codeEditor.value;
+
+
+    const runButton =
+        document.getElementById(
+            "runCodeButton"
+        );
+
+
+    const topButton =
+        document.getElementById(
+            "runTopButton"
+        );
+
+
+    addTerminalCommand();
+
+
+    const loading =
+        document.createElement(
+            "div"
+        );
+
+
+    loading.className =
+        "terminal-loading";
+
+
+    loading.textContent =
+        "Running...";
+
+
+    terminalBody.appendChild(
+        loading
+    );
+
+
+    terminalBody.scrollTop =
+        terminalBody.scrollHeight;
+
+
+    runButton.disabled =
+        true;
+
+
+    runButton.innerHTML =
+        "⏳ Đang chạy";
+
+
+    topButton.disabled =
+        true;
+
+
+    try {
+
+
+        const response =
+            await fetch(
+
+                "/run-code",
+
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            code: code
+
+                        })
+
+                }
+
+            );
+
+
+
+        const data =
+            await response.json();
+
+
+
+        loading.remove();
+
+
+
+        const resultBlock =
+            document.createElement(
+                "pre"
+            );
+
+
+        if (
+            data.success
+        ) {
+
+
+            resultBlock.className =
+                "terminal-result success";
+
+
+            resultBlock.textContent =
+                data.output;
+
+
+        }
+
+
+        else {
+
+
+            resultBlock.className =
+                "terminal-result error";
+
+
+            resultBlock.textContent =
+                formatPythonError(
+                    data.output
+                );
+
+
+        }
+
+
+
+        terminalBody.appendChild(
+            resultBlock
+        );
+
+
+
+        const newPrompt =
+            document.createElement(
+                "div"
+            );
+
+
+        newPrompt.className =
+            "terminal-new-prompt";
+
+
+        newPrompt.innerHTML =
+
+            `<span class="terminal-prompt">
+                PS PyLearn:\\playground&gt;
+            </span>
+
+            <span class="terminal-cursor">
+                ▌
+            </span>`;
+
+
+        terminalBody.appendChild(
+            newPrompt
+        );
+
+
+        terminalBody.scrollTop =
+            terminalBody.scrollHeight;
+
+
+    }
+
+
+    catch (error) {
+
+
+        loading.remove();
+
+
+        const errorBlock =
+            document.createElement(
+                "pre"
+            );
+
+
+        errorBlock.className =
+            "terminal-result error";
+
+
+        errorBlock.textContent =
+            "Không thể kết nối với Python Runner.";
+
+
+        terminalBody.appendChild(
+            errorBlock
+        );
+
+
+    }
+
+
+
+    runButton.disabled =
+        false;
+
+
+    runButton.innerHTML =
+        "<span>▶</span> Chạy Python";
+
+
+    topButton.disabled =
+        false;
+
+
+}
+
+
+
+/* =====================================================
+   CLEAR TERMINAL
+===================================================== */
+
+function clearOutput() {
+
+
+    terminalBody.innerHTML =
+
+        `<div class="terminal-welcome">
+
+            <span class="terminal-prompt">
+
+                PS PyLearn:\\playground&gt;
+
+            </span>
+
+            <span class="terminal-cursor">
+
+                ▌
+
+            </span>
+
+        </div>`;
+
+
+}
+
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+updateLineNumbers();
+
+updateCursorPosition();
+
+
+</script>
+
+
+</body>
+
+</html>

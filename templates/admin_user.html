@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>User - PyLearn Admin</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="pylearn-admin-page">
+<header class="admin-topbar">
+  <div class="admin-brand">
+    <div class="admin-logo">⚙</div>
+    <div><strong>PyLearn Admin</strong><small>Chi tiết người dùng</small></div>
+  </div>
+  <div class="admin-top-actions">
+    <a href="{{ url_for('admin_dashboard') }}">← Danh sách</a>
+    <a href="{{ url_for('dashboard') }}">Trang học</a>
+  </div>
+</header>
+
+<main class="admin-shell">
+  <section class="admin-user-hero">
+    <div class="admin-user-profile">
+      <div class="admin-big-avatar">{{ (user.fullname or user.login or '?')[0]|upper }}</div>
+      <div>
+        <span class="admin-eyebrow">{{ user.role|upper }} ACCOUNT</span>
+        <h1>{{ user.fullname }}</h1>
+        <p>{{ user.login }}</p>
+      </div>
+    </div>
+
+    <div class="admin-user-actions">
+      {% if not user.is_self %}
+      <form method="post" action="{{ url_for('admin_toggle_user', user_id=user.id) }}">
+        <button class="admin-action-btn {% if user.is_active %}warning{% else %}success{% endif %}" type="submit">
+          {% if user.is_active %}🔒 Khóa tài khoản{% else %}🔓 Mở khóa tài khoản{% endif %}
+        </button>
+      </form>
+
+      {% if user.role != 'admin' %}
+      <form method="post" action="{{ url_for('admin_delete_user', user_id=user.id) }}"
+            onsubmit="return confirm('Xóa tài khoản này và toàn bộ dữ liệu học tập?');">
+        <button class="admin-action-btn danger" type="submit">🗑 Xóa tài khoản</button>
+      </form>
+      {% endif %}
+      {% else %}
+      <span class="admin-self-note">Tài khoản admin đang đăng nhập</span>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="admin-stat-grid">
+    <article><span>TIẾN ĐỘ</span><strong>{{ user.completed_count }}/6</strong><small>{{ user.progress_percent }}% khóa học</small></article>
+    <article><span>QUIZ</span><strong>{{ user.quiz_accuracy }}%</strong><small>{{ user.quiz_correct }}/{{ user.quiz_total }} câu</small></article>
+    <article><span>XP</span><strong>{{ user.xp }}</strong><small>Điểm kinh nghiệm</small></article>
+    <article><span>TRẠNG THÁI</span><strong>{% if user.is_active %}ACTIVE{% else %}LOCKED{% endif %}</strong><small>Tài khoản</small></article>
+  </section>
+
+  <section class="admin-panel">
+    <div class="admin-panel-head"><div><span class="admin-eyebrow">LEARNING PROGRESS</span><h2>6 bài học</h2></div></div>
+    <div class="admin-lesson-grid">
+    {% for lesson in lessons %}
+      <article class="admin-lesson-card {% if lesson.completed %}done{% endif %}">
+        <div class="admin-lesson-number">{{ "%02d"|format(lesson.id) }}</div>
+        <div class="admin-lesson-info">
+          <strong>{{ lesson.title }}</strong>
+          <small>{% if lesson.completed %}✓ Đã hoàn thành{% else %}Chưa hoàn thành{% endif %}</small>
+        </div>
+        <div class="admin-lesson-quiz">
+          {% if lesson.quiz %}
+            <strong>{{ lesson.quiz.score }}/{{ lesson.quiz.total }}</strong>
+            <small>{{ lesson.quiz.accuracy }}%</small>
+          {% else %}
+            <strong>—</strong><small>Chưa Quiz</small>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+    </div>
+  </section>
+</main>
+</body>
+</html>

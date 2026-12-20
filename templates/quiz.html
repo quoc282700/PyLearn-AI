@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz {{ "%02d"|format(lesson_id) }} - PyLearn AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="full-quiz-page">
+
+<header class="full-quiz-nav">
+<div class="container full-quiz-nav-inner">
+
+<a href="{{ url_for('lesson_page', lesson_id=lesson_id) }}">← Bài học</a>
+
+<strong>🧠 PyLearn Quiz</strong>
+
+<span>Bài {{ "%02d"|format(lesson_id) }}</span>
+
+</div>
+</header>
+
+<main class="full-quiz-main">
+
+<div class="full-quiz-container">
+
+{% if result %}
+
+<section class="full-result-card">
+
+<div class="full-result-icon">
+{% if result.accuracy >= 80 %}
+🏆
+{% elif result.accuracy >= 60 %}
+🎯
+{% else %}
+📚
+{% endif %}
+</div>
+
+<h1>Kết quả Quiz</h1>
+
+<p>{{ lesson.title }}</p>
+
+<div class="full-score-circle">
+<strong>{{ result.score }}/{{ result.total }}</strong>
+<span>{{ result.accuracy }}%</span>
+</div>
+
+<p>
+Bạn nhận <strong>+{{ result.xp }} XP</strong>.
+</p>
+
+<div class="full-review-list">
+
+{% for item in review %}
+
+<div class="
+full-review-item
+{% if item.is_correct %} correct {% else %} wrong {% endif %}
+">
+
+<div>
+<span>Câu {{ item.number }}</span>
+
+<strong>
+{% if item.is_correct %}
+✓ Đúng
+{% else %}
+✕ Chưa đúng
+{% endif %}
+</strong>
+</div>
+
+<p>{{ item.question }}</p>
+
+{% if not item.is_correct %}
+<small>
+Bạn chọn:
+<b>{{ item.selected_text }}</b>
+</small>
+{% endif %}
+
+<small>
+Đáp án:
+<b>{{ item.correct }}. {{ item.correct_text }}</b>
+</small>
+
+<em>{{ item.explanation }}</em>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="full-result-actions">
+
+<a href="{{ url_for('dashboard') }}">
+Dashboard →
+</a>
+
+{% if lesson_id < 6 %}
+
+<a href="{{ url_for('lesson_page', lesson_id=lesson_id + 1) }}">
+Bài tiếp theo →
+</a>
+
+{% else %}
+
+<a href="{{ url_for('quiz_page', lesson_id=lesson_id) }}">
+Làm lại Quiz
+</a>
+
+{% endif %}
+
+</div>
+
+</section>
+
+{% else %}
+
+<section class="full-quiz-heading">
+<span>📝 KIỂM TRA KIẾN THỨC</span>
+<h1>Quiz Bài {{ "%02d"|format(lesson_id) }}</h1>
+<p>{{ lesson.title }} · {{ questions|length }} câu</p>
+</section>
+
+<form method="POST" class="full-quiz-form">
+
+{% for question, choices, answer, explanation in questions %}
+
+{% set index = loop.index %}
+
+<div class="full-question-card">
+
+<div class="full-question-number">
+{{ "%02d"|format(index) }}
+</div>
+
+<h2>{{ question }}</h2>
+
+{% for letter, text in choices %}
+
+<label class="full-option">
+
+<input
+type="radio"
+name="q{{ index }}"
+value="{{ letter }}"
+required
+>
+
+<span>{{ letter }}</span>
+
+<b>{{ text }}</b>
+
+</label>
+
+{% endfor %}
+
+</div>
+
+{% endfor %}
+
+<button type="submit" class="full-quiz-submit">
+<span>Nộp bài Quiz</span>
+<span>→</span>
+</button>
+
+</form>
+
+{% endif %}
+
+</div>
+
+</main>
+
+</body>
+</html>

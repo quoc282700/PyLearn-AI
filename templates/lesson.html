@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài {{ "%02d"|format(lesson_id) }} - {{ lesson.title }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="lesson-page">
+
+<header class="lesson-navbar">
+<div class="container lesson-navbar-inner">
+<a href="{{ url_for('dashboard') }}" class="back-dashboard">← Dashboard</a>
+<div class="lesson-brand">🐍 PyLearn AI</div>
+<span class="lesson-number">Bài {{ "%02d"|format(lesson_id) }} / 06</span>
+</div>
+</header>
+
+<main class="lesson-main">
+
+<div class="container lesson-layout">
+
+<article class="lesson-content">
+
+<div class="lesson-badge">{{ lesson.level | upper }}</div>
+
+<h1>{{ lesson.title }}</h1>
+
+<p class="lesson-intro">{{ lesson.intro }}</p>
+
+{% for section in lesson.sections %}
+
+<section class="lesson-block">
+
+<h2>{{ section.title }}</h2>
+
+{% for paragraph in section.paragraphs %}
+<p>{{ paragraph }}</p>
+{% endfor %}
+
+{% if section.code is defined %}
+
+<div class="lesson-code">
+<div class="lesson-code-header">
+<span>🐍 Python</span><span>example.py</span>
+</div>
+<pre><code>{{ section.code }}</code></pre>
+</div>
+
+{% endif %}
+
+{% if section.output is defined %}
+
+<div class="lesson-result">
+<span>OUTPUT</span>
+<strong style="white-space: pre-wrap;">{{ section.output }}</strong>
+</div>
+
+{% endif %}
+
+</section>
+
+{% endfor %}
+
+<section class="lesson-block">
+
+<div class="practice-heading">
+
+<div>
+<h2>{{ lesson.sections|length + 1 }}. Thực hành ngay</h2>
+<p>Viết Python trực tiếp trên website và chạy chương trình như VS Code.</p>
+</div>
+
+<div class="practice-live"><span></span> PYTHON RUNNER</div>
+
+</div>
+
+<div class="vscode-window">
+
+<div class="vscode-titlebar">
+<div class="vscode-title-left">
+<div class="vscode-app-icon">&lt;/&gt;</div>
+<span>PyLearn Code</span>
+</div>
+
+<div class="vscode-title-center">playground.py — {{ lesson.title }}</div>
+
+<div class="vscode-window-buttons">
+<span>−</span><span>□</span><span>×</span>
+</div>
+</div>
+
+<div class="vscode-menubar">
+<div class="vscode-menu-items">
+<span>File</span><span>Edit</span><span>Selection</span>
+<span>View</span><span>Run</span><span>Terminal</span>
+</div>
+
+<div class="vscode-run-top">
+<button type="button" onclick="runPythonCode()">▶</button>
+</div>
+</div>
+
+<div class="vscode-workspace">
+
+<div class="vscode-activitybar">
+<div class="activity-icon active">◫</div>
+<div class="activity-icon">⌕</div>
+<div class="activity-icon">⑂</div>
+<div class="activity-icon">▷</div>
+<div class="activity-spacer"></div>
+<div class="activity-icon">⚙</div>
+</div>
+
+<div class="vscode-explorer">
+<div class="explorer-title">EXPLORER</div>
+<div class="explorer-project">▾ PYLEARN</div>
+<div class="explorer-file active"><span>🐍</span> playground.py</div>
+</div>
+
+<div class="vscode-editor-panel">
+
+<div class="vscode-tabs">
+<div class="vscode-tab active">
+<span>🐍</span> playground.py <span class="tab-close">×</span>
+</div>
+</div>
+
+<div class="vscode-breadcrumb">PyLearn <span>›</span> playground.py</div>
+
+<div class="vscode-editor-wrapper">
+<div class="vscode-line-numbers" id="lineNumbers"></div>
+
+<textarea
+id="pythonCode"
+class="vscode-code-editor"
+spellcheck="false"
+>{{ lesson.practice }}</textarea>
+</div>
+
+<div class="vscode-statusbar">
+
+<div class="status-left">
+<span>⑂ main</span><span>ⓧ 0</span><span>⚠ 0</span>
+</div>
+
+<div class="status-right">
+<span id="cursorPosition">Ln 1, Col 1</span>
+<span>Spaces: 4</span><span>UTF-8</span><span>CRLF</span>
+<span>{ } Python</span><span>Python 3.11</span>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<div class="vscode-terminal">
+
+<div class="terminal-tabs">
+
+<div class="terminal-tabs-left">
+<button>PROBLEMS</button><button>OUTPUT</button>
+<button class="active">TERMINAL</button>
+</div>
+
+<div class="terminal-actions">
+<span>powershell</span>
+<button type="button" onclick="clearOutput()">🗑</button>
+</div>
+
+</div>
+
+<div class="vscode-terminal-body" id="terminalBody">
+
+<div class="terminal-welcome">
+<span class="terminal-prompt">PS PyLearn:\playground&gt;</span>
+<span class="terminal-cursor">▌</span>
+</div>
+
+</div>
+
+<div class="vscode-runbar">
+
+<div class="run-help">
+<span>Ctrl</span> + <span>Enter</span> để chạy nhanh
+</div>
+
+<button
+type="button"
+id="runCodeButton"
+onclick="runPythonCode()"
+>
+▶ Chạy Python
+</button>
+
+</div>
+
+</div>
+</div>
+
+<div class="playground-tip">
+<span class="tip-icon">💡</span>
+<div>
+<strong>Bài tập nhỏ</strong>
+<p>{{ lesson.tip }}</p>
+</div>
+</div>
+
+</section>
+
+{% if lesson_id in completed_ids %}
+
+<div class="full-completed-note">
+✓ Bạn đã hoàn thành phần bài học này.
+</div>
+
+<a
+href="{{ url_for('quiz_page', lesson_id=lesson_id) }}"
+class="full-quiz-next"
+>
+📝
+{% if lesson_id in quiz_results %}
+Xem / làm lại Quiz
+{% else %}
+Làm Quiz để mở bài tiếp theo
+{% endif %}
+→
+</a>
+
+{% else %}
+
+<form
+method="POST"
+action="{{ url_for('complete_lesson', lesson_id=lesson_id) }}"
+>
+<button class="complete-lesson-button" type="submit">
+<span>✓ Hoàn thành bài học</span>
+<span>+100 XP</span>
+</button>
+</form>
+
+{% endif %}
+
+</article>
+
+<aside class="lesson-sidebar">
+
+<div class="lesson-sidebar-card">
+
+<span>LỘ TRÌNH</span>
+
+<h3>Python cơ bản</h3>
+
+{% for id, item in lessons.items() %}
+
+{% set can_open =
+id == 1
+or
+(
+    (id - 1) in completed_ids
+    and
+    (id - 1) in quiz_results
+)
+%}
+
+{% if can_open %}
+
+<a
+href="{{ url_for('lesson_page', lesson_id=id) }}"
+class="sidebar-lesson {% if id == lesson_id %} active {% endif %}"
+>
+<span>
+{% if id in completed_ids %}
+✓
+{% else %}
+{{ "%02d"|format(id) }}
+{% endif %}
+</span>
+{{ item.title }}
+</a>
+
+{% else %}
+
+<div class="sidebar-lesson" style="opacity:.4;">
+<span>🔒</span>
+{{ item.title }}
+</div>
+
+{% endif %}
+
+{% endfor %}
+
+</div>
+
+</aside>
+
+</div>
+</main>
+
+<script>
+
+const codeEditor =
+    document.getElementById("pythonCode");
+
+const lineNumbers =
+    document.getElementById("lineNumbers");
+
+const terminalBody =
+    document.getElementById("terminalBody");
+
+const cursorPosition =
+    document.getElementById("cursorPosition");
+
+
+function updateLineNumbers() {
+
+    const count =
+        codeEditor
+            .value
+            .split("\n")
+            .length;
+
+    let html = "";
+
+    for (
+        let i = 1;
+        i <= count;
+        i++
+    ) {
+        html += `<div>${i}</div>`;
+    }
+
+    lineNumbers.innerHTML = html;
+}
+
+
+function updateCursor() {
+
+    const parts =
+        codeEditor
+            .value
+            .substring(
+                0,
+                codeEditor.selectionStart
+            )
+            .split("\n");
+
+    cursorPosition.textContent =
+        `Ln ${parts.length}, Col ${
+            parts[
+                parts.length - 1
+            ].length + 1
+        }`;
+}
+
+
+codeEditor.addEventListener(
+    "scroll",
+    function () {
+        lineNumbers.scrollTop =
+            codeEditor.scrollTop;
+    }
+);
+
+
+codeEditor.addEventListener(
+    "input",
+    function () {
+        updateLineNumbers();
+        updateCursor();
+    }
+);
+
+
+codeEditor.addEventListener(
+    "click",
+    updateCursor
+);
+
+
+codeEditor.addEventListener(
+    "keyup",
+    updateCursor
+);
+
+
+codeEditor.addEventListener(
+    "keydown",
+    function (event) {
+
+        if (
+            event.ctrlKey
+            &&
+            event.key === "Enter"
+        ) {
+            event.preventDefault();
+            runPythonCode();
+            return;
+        }
+
+        if (event.key === "Tab") {
+
+            event.preventDefault();
+
+            const start =
+                this.selectionStart;
+
+            const end =
+                this.selectionEnd;
+
+            this.value =
+                this.value.substring(
+                    0,
+                    start
+                )
+                +
+                "    "
+                +
+                this.value.substring(
+                    end
+                );
+
+            this.selectionStart =
+                this.selectionEnd =
+                    start + 4;
+
+            updateLineNumbers();
+            updateCursor();
+
+            return;
+        }
+
+        if (event.key === "Enter") {
+
+            const start =
+                this.selectionStart;
+
+            const currentLine =
+                this.value
+                    .substring(
+                        0,
+                        start
+                    )
+                    .split("\n")
+                    .pop();
+
+            const indentation =
+                (
+                    currentLine.match(
+                        /^\s*/
+                    )
+                    ||
+                    [""]
+                )[0];
+
+            if (
+                currentLine
+                    .trim()
+                    .endsWith(":")
+            ) {
+                event.preventDefault();
+
+                const extraIndent =
+                    indentation
+                    +
+                    "    ";
+
+                this.value =
+                    this.value.substring(
+                        0,
+                        start
+                    )
+                    +
+                    "\n"
+                    +
+                    extraIndent
+                    +
+                    this.value.substring(
+                        this.selectionEnd
+                    );
+
+                this.selectionStart =
+                    this.selectionEnd =
+                        start
+                        +
+                        1
+                        +
+                        extraIndent.length;
+
+                updateLineNumbers();
+                updateCursor();
+            }
+        }
+    }
+);
+
+
+function addCommand() {
+
+    const command =
+        document.createElement("div");
+
+    command.className =
+        "terminal-command";
+
+    command.innerHTML =
+        '<span class="terminal-prompt">'
+        +
+        'PS PyLearn:\\playground&gt;'
+        +
+        '</span> '
+        +
+        '<span class="terminal-command-text">'
+        +
+        'python playground.py'
+        +
+        '</span>';
+
+    terminalBody.appendChild(
+        command
+    );
+}
+
+
+async function runPythonCode() {
+
+    const button =
+        document.getElementById(
+            "runCodeButton"
+        );
+
+    addCommand();
+
+    const loading =
+        document.createElement("div");
+
+    loading.className =
+        "terminal-loading";
+
+    loading.textContent =
+        "Running...";
+
+    terminalBody.appendChild(
+        loading
+    );
+
+    button.disabled = true;
+
+    button.textContent =
+        "⏳ Đang chạy";
+
+    try {
+
+        const response =
+            await fetch(
+                "/run-code",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+                    body:
+                        JSON.stringify({
+                            code:
+                                codeEditor.value
+                        })
+                }
+            );
+
+        const data =
+            await response.json();
+
+        loading.remove();
+
+        const output =
+            document.createElement("pre");
+
+        output.className =
+            "terminal-result "
+            +
+            (
+                data.success
+                ?
+                "success"
+                :
+                "error"
+            );
+
+        output.textContent =
+            data.output;
+
+        terminalBody.appendChild(
+            output
+        );
+
+    }
+    catch (error) {
+
+        loading.remove();
+
+        const output =
+            document.createElement("pre");
+
+        output.className =
+            "terminal-result error";
+
+        output.textContent =
+            "Không thể kết nối Python Runner.";
+
+        terminalBody.appendChild(
+            output
+        );
+    }
+
+    const prompt =
+        document.createElement("div");
+
+    prompt.innerHTML =
+        '<span class="terminal-prompt">'
+        +
+        'PS PyLearn:\\playground&gt;'
+        +
+        '</span> '
+        +
+        '<span class="terminal-cursor">▌</span>';
+
+    terminalBody.appendChild(
+        prompt
+    );
+
+    terminalBody.scrollTop =
+        terminalBody.scrollHeight;
+
+    button.disabled = false;
+
+    button.textContent =
+        "▶ Chạy Python";
+}
+
+
+function clearOutput() {
+
+    terminalBody.innerHTML =
+        '<div class="terminal-welcome">'
+        +
+        '<span class="terminal-prompt">'
+        +
+        'PS PyLearn:\\playground&gt;'
+        +
+        '</span> '
+        +
+        '<span class="terminal-cursor">▌</span>'
+        +
+        '</div>';
+}
+
+
+updateLineNumbers();
+updateCursor();
+
+</script>
+
+</body>
+</html>

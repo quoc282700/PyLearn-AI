@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+.env
+ngrok.yml
+database.db
+_backup*/
+backup*/
+*.log
+.vscode/
+.idea/
+py install_pylearn_admin.py
+build_pylearn_full.py install_pylearn_admin.py install_pylearn_local_ai.py polish_ui.py
+build_pylearn_full.py 
+install_pylearn_admin.py 
+install_pylearn_local_ai.py 
+polish_ui.py

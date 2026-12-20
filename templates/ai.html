@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        PyLearn AI Local
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body class="pylearn-local-ai-page">
+
+
+<header class="local-ai-topbar">
+
+
+    <a
+        href="{{ url_for('dashboard') }}"
+        class="local-ai-back"
+    >
+        ← Dashboard
+    </a>
+
+
+    <div class="local-ai-brand">
+
+        <div class="local-ai-logo">
+            ✨
+        </div>
+
+        <div>
+
+            <strong>
+                PyLearn AI
+            </strong>
+
+            <small>
+                Local Python Tutor
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="local-ai-model-pill">
+
+        <span
+            id="aiStatusDot"
+            class="
+                local-ai-dot
+                {% if not ai_ready %}
+                    offline
+                {% endif %}
+            "
+        ></span>
+
+        <span id="aiStatusText">
+
+            {% if ai_ready %}
+
+                {{ ai_model }} · LOCAL
+
+            {% elif not ollama_online %}
+
+                Ollama offline
+
+            {% else %}
+
+                Model chưa tải
+
+            {% endif %}
+
+        </span>
+
+    </div>
+
+
+</header>
+
+
+
+<main class="local-ai-layout">
+
+
+    <aside class="local-ai-sidebar">
+
+
+        <button
+            type="button"
+            class="local-new-chat"
+            onclick="newChat()"
+        >
+            ＋ Cuộc trò chuyện mới
+        </button>
+
+
+        <div class="local-side-block">
+
+            <span class="local-side-label">
+                BẠN ĐANG HỌC
+            </span>
+
+
+            <div class="local-course-card">
+
+                <div class="local-course-number">
+                    {{ "%02d"|format(current_lesson_id) }}
+                </div>
+
+                <div>
+
+                    <strong>
+                        {{ current_lesson.title }}
+                    </strong>
+
+                    <small>
+                        Python cơ bản
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% if weak_lesson %}
+
+            <div class="local-side-block">
+
+                <span class="local-side-label">
+                    AI GỢI Ý
+                </span>
+
+                <div class="local-weak-card">
+
+                    <span>
+                        🎯
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Nên ôn lại
+                        </strong>
+
+                        <p>
+                            {{ weak_lesson.title }}
+
+                            {% if weak_accuracy is not none %}
+                                · {{ weak_accuracy }}%
+                            {% endif %}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <div class="local-side-block local-capabilities">
+
+            <span class="local-side-label">
+                CÓ THỂ HỎI
+            </span>
+
+            <p>✓ Giải thích Python</p>
+            <p>✓ Sửa lỗi code</p>
+            <p>✓ Giải thích từng dòng</p>
+            <p>✓ Tạo bài tập</p>
+
+        </div>
+
+
+        <div class="local-privacy-card">
+
+            <span>
+                🔒
+            </span>
+
+            <div>
+
+                <strong>
+                    AI chạy trên máy
+                </strong>
+
+                <p>
+                    Không cần API key.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="local-user-card">
+
+            <div class="local-user-avatar">
+                {{ fullname[0] | upper }}
+            </div>
+
+            <div>
+
+                <strong>
+                    {{ fullname }}
+                </strong>
+
+                <small>
+                    Sinh viên
+                </small>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <section class="local-ai-chat">
+
+
+        {% if not ai_ready %}
+
+            <div
+                class="local-ai-warning"
+                id="aiWarning"
+            >
+
+                {% if not ollama_online %}
+
+                    <strong>
+                        ⚠ Ollama chưa chạy
+                    </strong>
+
+                    <p>
+                        Mở ứng dụng Ollama rồi tải lại trang.
+                    </p>
+
+                {% else %}
+
+                    <strong>
+                        ⚠ Chưa có model {{ ai_model }}
+                    </strong>
+
+                    <p>
+                        Chạy:
+                        <code>
+                            ollama pull {{ ai_model }}
+                        </code>
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+
+
+        <div
+            class="local-chat-scroll"
+            id="chatScroll"
+        >
+
+
+            <div
+                class="local-ai-welcome"
+                id="aiWelcome"
+            >
+
+                <div class="local-ai-hero-icon">
+                    ✨
+                </div>
+
+
+                <div class="local-badge">
+                    LOCAL AI · KHÔNG CẦN API KEY
+                </div>
+
+
+                <h1>
+                    Tôi có thể giúp gì cho bạn?
+                </h1>
+
+
+                <p>
+                    Hỏi Python, dán code bị lỗi hoặc
+                    yêu cầu bài tập theo đúng tiến độ học của bạn.
+                </p>
+
+
+                <div class="local-suggestion-grid">
+
+
+                    <button
+                        type="button"
+                        data-prompt="Giải thích vòng lặp for thật dễ hiểu cho người mới, có ví dụ ngắn."
+                        onclick="sendSuggestion(this.dataset.prompt)"
+                    >
+
+                        <span>🐍</span>
+
+                        <div>
+                            <strong>
+                                Giải thích vòng lặp
+                            </strong>
+
+                            <small>
+                                for và range()
+                            </small>
+                        </div>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        data-prompt="Tôi sẽ gửi code Python. Hãy tìm lỗi, giải thích vì sao lỗi và sửa lại giúp tôi."
+                        onclick="sendSuggestion(this.dataset.prompt)"
+                    >
+
+                        <span>🔍</span>
+
+                        <div>
+                            <strong>
+                                Tìm lỗi trong code
+                            </strong>
+
+                            <small>
+                                Debug cùng AI
+                            </small>
+                        </div>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        data-prompt="Giải thích List và Dictionary trong Python cho người mới, so sánh bằng ví dụ."
+                        onclick="sendSuggestion(this.dataset.prompt)"
+                    >
+
+                        <span>💡</span>
+
+                        <div>
+                            <strong>
+                                Giải thích kiến thức
+                            </strong>
+
+                            <small>
+                                Học bằng ví dụ
+                            </small>
+                        </div>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        data-prompt="Tạo cho tôi một bài tập Python phù hợp với bài tôi đang học. Chỉ đưa đề trước, chưa đưa đáp án."
+                        onclick="sendSuggestion(this.dataset.prompt)"
+                    >
+
+                        <span>📝</span>
+
+                        <div>
+                            <strong>
+                                Tạo bài tập
+                            </strong>
+
+                            <small>
+                                Theo tiến độ học
+                            </small>
+                        </div>
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div
+                class="local-message-list"
+                id="messageList"
+            ></div>
+
+
+
+            <div
+                class="local-typing"
+                id="typingIndicator"
+                hidden
+            >
+
+                <div class="local-assistant-avatar">
+                    ✨
+                </div>
+
+                <div class="local-typing-bubble">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="local-composer-area">
+
+
+            <div class="local-composer">
+
+
+                <textarea
+                    id="aiInput"
+                    rows="1"
+                    maxlength="8000"
+                    placeholder="Hỏi PyLearn AI hoặc dán code Python vào đây..."
+                    {% if not ai_ready %}
+                        disabled
+                    {% endif %}
+                ></textarea>
+
+
+                <button
+                    type="button"
+                    id="aiSendButton"
+                    onclick="sendMessage()"
+                    {% if not ai_ready %}
+                        disabled
+                    {% endif %}
+                >
+                    ➤
+                </button>
+
+
+            </div>
+
+
+            <div class="local-composer-footer">
+
+                <span>
+                    Enter để gửi · Shift + Enter xuống dòng
+                </span>
+
+                <span>
+                    Model chạy local trên máy của bạn
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<script>
+
+
+const AI_READY =
+    {{ 'true' if ai_ready else 'false' }};
+
+
+const USER_INITIAL =
+    {{ fullname[0] | upper | tojson }};
+
+
+const AI_MODEL =
+    {{ ai_model | tojson }};
+
+
+const chatScroll =
+    document.getElementById(
+        "chatScroll"
+    );
+
+
+const messageList =
+    document.getElementById(
+        "messageList"
+    );
+
+
+const aiWelcome =
+    document.getElementById(
+        "aiWelcome"
+    );
+
+
+const aiInput =
+    document.getElementById(
+        "aiInput"
+    );
+
+
+const sendButton =
+    document.getElementById(
+        "aiSendButton"
+    );
+
+
+const typingIndicator =
+    document.getElementById(
+        "typingIndicator"
+    );
+
+
+let history = [];
+
+let isSending = false;
+
+
+
+function escapeHtml(text) {
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+    div.textContent =
+        text;
+
+    return div.innerHTML;
+
+}
+
+
+
+function renderInline(text) {
+
+    let safe =
+        escapeHtml(
+            text
+        );
+
+
+    safe =
+        safe.replace(
+            /`([^`]+)`/g,
+            "<code>$1</code>"
+        );
+
+
+    safe =
+        safe.replace(
+            /\*\*([^*]+)\*\*/g,
+            "<strong>$1</strong>"
+        );
+
+
+    return safe;
+
+}
+
+
+
+function renderMessage(text) {
+
+    const parts =
+        text.split(
+            /```/
+        );
+
+
+    let html = "";
+
+
+    for (
+        let i = 0;
+        i < parts.length;
+        i++
+    ) {
+
+
+        if (
+            i % 2 === 1
+        ) {
+
+            let code =
+                parts[i];
+
+
+            code =
+                code.replace(
+                    /^(python|py)\s*\n/i,
+                    ""
+                );
+
+
+            html +=
+                '<div class="local-code-block">'
+                +
+                '<div class="local-code-head">'
+                +
+                '<span>Python</span>'
+                +
+                '<button type="button" onclick="copyCode(this)">Sao chép</button>'
+                +
+                '</div>'
+                +
+                '<pre><code>'
+                +
+                escapeHtml(
+                    code.trim()
+                )
+                +
+                '</code></pre>'
+                +
+                '</div>';
+
+        }
+
+        else {
+
+            const paragraphs =
+                parts[i]
+                    .split(
+                        /\n{2,}/
+                    )
+                    .filter(
+                        item =>
+                            item.trim()
+                    );
+
+
+            for (
+                const paragraph
+                of paragraphs
+            ) {
+
+                html +=
+                    "<p>"
+                    +
+                    renderInline(
+                        paragraph
+                    ).replace(
+                        /\n/g,
+                        "<br>"
+                    )
+                    +
+                    "</p>";
+
+            }
+
+        }
+
+    }
+
+
+    return html;
+
+}
+
+
+
+function createMessage(
+    role,
+    content
+) {
+
+    if (
+        aiWelcome
+    ) {
+
+        aiWelcome.style.display =
+            "none";
+
+    }
+
+
+    const row =
+        document.createElement(
+            "div"
+        );
+
+
+    row.className =
+        "local-message-row "
+        +
+        role;
+
+
+    const avatar =
+        document.createElement(
+            "div"
+        );
+
+
+    avatar.className =
+        role === "assistant"
+        ?
+        "local-assistant-avatar"
+        :
+        "local-human-avatar";
+
+
+    avatar.textContent =
+        role === "assistant"
+        ?
+        "✨"
+        :
+        USER_INITIAL;
+
+
+    const body =
+        document.createElement(
+            "div"
+        );
+
+
+    body.className =
+        "local-message-content";
+
+
+    const name =
+        document.createElement(
+            "div"
+        );
+
+
+    name.className =
+        "local-message-name";
+
+
+    name.textContent =
+        role === "assistant"
+        ?
+        "PyLearn AI"
+        :
+        "Bạn";
+
+
+    const bubble =
+        document.createElement(
+            "div"
+        );
+
+
+    bubble.className =
+        "local-message-bubble";
+
+
+    if (
+        role === "assistant"
+    ) {
+
+        bubble.innerHTML =
+            renderMessage(
+                content
+            );
+
+    }
+
+    else {
+
+        bubble.innerHTML =
+            "<p>"
+            +
+            renderInline(
+                content
+            ).replace(
+                /\n/g,
+                "<br>"
+            )
+            +
+            "</p>";
+
+    }
+
+
+    body.appendChild(
+        name
+    );
+
+
+    body.appendChild(
+        bubble
+    );
+
+
+    row.appendChild(
+        avatar
+    );
+
+
+    row.appendChild(
+        body
+    );
+
+
+    messageList.appendChild(
+        row
+    );
+
+
+    scrollBottom();
+
+}
+
+
+
+function scrollBottom() {
+
+    requestAnimationFrame(
+        () => {
+
+            chatScroll.scrollTop =
+                chatScroll.scrollHeight;
+
+        }
+    );
+
+}
+
+
+
+function setTyping(
+    active
+) {
+
+    typingIndicator.hidden =
+        !active;
+
+
+    scrollBottom();
+
+}
+
+
+
+function setSending(
+    active
+) {
+
+    isSending =
+        active;
+
+
+    if (
+        sendButton
+    ) {
+
+        sendButton.disabled =
+            active
+            ||
+            !AI_READY;
+
+
+        sendButton.textContent =
+            active
+            ?
+            "…"
+            :
+            "➤";
+
+    }
+
+
+    if (
+        aiInput
+    ) {
+
+        aiInput.disabled =
+            active
+            ||
+            !AI_READY;
+
+    }
+
+}
+
+
+
+async function sendMessage() {
+
+    if (
+        isSending
+        ||
+        !AI_READY
+        ||
+        !aiInput
+    ) {
+
+        return;
+
+    }
+
+
+    const message =
+        aiInput.value.trim();
+
+
+    if (
+        !message
+    ) {
+
+        return;
+
+    }
+
+
+    const previousHistory =
+        history.slice(
+            -10
+        );
+
+
+    createMessage(
+        "user",
+        message
+    );
+
+
+    history.push({
+
+        role:
+            "user",
+
+        content:
+            message
+
+    });
+
+
+    aiInput.value =
+        "";
+
+
+    autoResize();
+
+
+    setSending(
+        true
+    );
+
+
+    setTyping(
+        true
+    );
+
+
+    try {
+
+
+        const response =
+            await fetch(
+
+                "/ai/chat",
+
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            message:
+                                message,
+
+                            history:
+                                previousHistory
+
+                        })
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        setTyping(
+            false
+        );
+
+
+        if (
+            !response.ok
+            ||
+            !data.success
+        ) {
+
+            createMessage(
+
+                "assistant",
+
+                "⚠️ "
+                +
+                (
+                    data.error
+                    ||
+                    "Không thể nhận câu trả lời."
+                )
+
+            );
+
+        }
+
+        else {
+
+            createMessage(
+                "assistant",
+                data.answer
+            );
+
+
+            history.push({
+
+                role:
+                    "assistant",
+
+                content:
+                    data.answer
+
+            });
+
+
+            history =
+                history.slice(
+                    -12
+                );
+
+        }
+
+
+    }
+
+    catch (error) {
+
+
+        setTyping(
+            false
+        );
+
+
+        createMessage(
+
+            "assistant",
+
+            "⚠️ Không kết nối được tới AI local. "
+            +
+            "Hãy kiểm tra Ollama."
+
+        );
+
+    }
+
+
+    finally {
+
+        setSending(
+            false
+        );
+
+
+        if (
+            aiInput
+        ) {
+
+            aiInput.focus();
+
+        }
+
+    }
+
+}
+
+
+
+function sendSuggestion(
+    text
+) {
+
+    if (
+        !AI_READY
+        ||
+        !aiInput
+    ) {
+
+        return;
+
+    }
+
+
+    aiInput.value =
+        text;
+
+
+    autoResize();
+
+
+    sendMessage();
+
+}
+
+
+
+function newChat() {
+
+    history = [];
+
+
+    messageList.innerHTML =
+        "";
+
+
+    if (
+        aiWelcome
+    ) {
+
+        aiWelcome.style.display =
+            "";
+
+    }
+
+
+    if (
+        aiInput
+    ) {
+
+        aiInput.value =
+            "";
+
+
+        autoResize();
+
+
+        aiInput.focus();
+
+    }
+
+
+    chatScroll.scrollTop =
+        0;
+
+}
+
+
+
+async function copyCode(
+    button
+) {
+
+    const block =
+        button
+            .closest(
+                ".local-code-block"
+            )
+            .querySelector(
+                "code"
+            );
+
+
+    try {
+
+        await navigator.clipboard.writeText(
+            block.textContent
+        );
+
+
+        button.textContent =
+            "Đã chép";
+
+
+        setTimeout(
+            () => {
+
+                button.textContent =
+                    "Sao chép";
+
+            },
+            1200
+        );
+
+    }
+
+    catch (error) {
+
+        button.textContent =
+            "Không chép được";
+
+    }
+
+}
+
+
+
+function autoResize() {
+
+    if (
+        !aiInput
+    ) {
+
+        return;
+
+    }
+
+
+    aiInput.style.height =
+        "auto";
+
+
+    aiInput.style.height =
+        Math.min(
+            aiInput.scrollHeight,
+            180
+        )
+        +
+        "px";
+
+}
+
+
+
+if (
+    aiInput
+) {
+
+    aiInput.addEventListener(
+        "input",
+        autoResize
+    );
+
+
+    aiInput.addEventListener(
+        "keydown",
+        function (
+            event
+        ) {
+
+            if (
+                event.key
+                ===
+                "Enter"
+                &&
+                !event.shiftKey
+            ) {
+
+                event.preventDefault();
+
+
+                sendMessage();
+
+            }
+
+        }
+    );
+
+
+    autoResize();
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PyLearn Admin</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="pylearn-admin-page">
+<header class="admin-topbar">
+  <div class="admin-brand">
+    <div class="admin-logo">⚙</div>
+    <div><strong>PyLearn Admin</strong><small>Quản trị hệ thống</small></div>
+  </div>
+  <div class="admin-top-actions">
+    <a href="{{ url_for('dashboard') }}">← Trang học</a>
+    <a href="{{ url_for('logout') }}">Đăng xuất</a>
+  </div>
+</header>
+
+<main class="admin-shell">
+  <section class="admin-hero">
+    <div>
+      <span class="admin-eyebrow">ADMIN CONTROL CENTER</span>
+      <h1>Xin chào, {{ session.get('fullname', 'Admin') }}</h1>
+      <p>Quản lý tài khoản và theo dõi tiến độ học tập.</p>
+    </div>
+    <div class="admin-system-pill {% if ai_online %}online{% else %}offline{% endif %}">
+      <span></span>
+      {% if ai_online %}AI Local hoạt động{% else %}AI Local chưa sẵn sàng{% endif %}
+    </div>
+  </section>
+
+  <section class="admin-stat-grid">
+    <article><span>TỔNG USER</span><strong>{{ stats.total_users }}</strong><small>Tài khoản</small></article>
+    <article><span>ĐANG HOẠT ĐỘNG</span><strong>{{ stats.active_users }}</strong><small>Không bị khóa</small></article>
+    <article><span>BÀI HOÀN THÀNH</span><strong>{{ stats.completed_lessons }}</strong><small>Tổng lượt</small></article>
+    <article><span>QUIZ ACCURACY</span><strong>{{ stats.quiz_accuracy }}%</strong><small>Toàn hệ thống</small></article>
+  </section>
+
+  <section class="admin-panel">
+    <div class="admin-panel-head">
+      <div><span class="admin-eyebrow">USER MANAGEMENT</span><h2>Danh sách người dùng</h2></div>
+      <input id="adminSearch" type="search" placeholder="Tìm tên hoặc tài khoản...">
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Người dùng</th><th>Vai trò</th><th>Tiến độ</th>
+            <th>Quiz</th><th>XP</th><th>Trạng thái</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="adminRows">
+        {% for user in users %}
+          <tr data-search="{{ (user.fullname ~ ' ' ~ user.login)|lower }}">
+            <td>
+              <div class="admin-user-cell">
+                <div class="admin-avatar">{{ (user.fullname or user.login or '?')[0]|upper }}</div>
+                <div><strong>{{ user.fullname }}</strong><small>{{ user.login }}</small></div>
+              </div>
+            </td>
+            <td>
+              <span class="admin-role {{ user.role }}">{{ user.role|upper }}</span>
+            </td>
+            <td>
+              <div class="admin-progress">
+                <div><span style="width:{{ user.progress_percent }}%"></span></div>
+                <small>{{ user.completed_count }}/6 bài</small>
+              </div>
+            </td>
+            <td><strong>{{ user.quiz_accuracy }}%</strong><small class="admin-muted">{{ user.quiz_correct }}/{{ user.quiz_total }}</small></td>
+            <td><strong>{{ user.xp }}</strong></td>
+            <td>
+              {% if user.is_active %}
+                <span class="admin-status active">Hoạt động</span>
+              {% else %}
+                <span class="admin-status locked">Đã khóa</span>
+              {% endif %}
+            </td>
+            <td><a class="admin-detail-btn" href="{{ url_for('admin_user_detail', user_id=user.id) }}">Xem</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const q=document.getElementById("adminSearch");
+const rows=[...document.querySelectorAll("#adminRows tr")];
+if(q){q.addEventListener("input",()=>{const s=q.value.trim().toLowerCase();rows.forEach(r=>r.style.display=(r.dataset.search||"").includes(s)?"":"none");});}
+</script>
+</body>
+</html>
